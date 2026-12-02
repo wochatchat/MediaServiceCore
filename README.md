@@ -1,11 +1,11 @@
 # MediaServiceCore
 
-Unofficial Java API for YouTube.
+非官方 YouTube Java API。
 
-## NewTube dependency
+## 与 NewTube 的关系
 
-This repository is a required Git submodule of [`wochatchat/newtube`](https://github.com/wochatchat/newtube). NewTube builds against the `youtubeapi` and `mediaserviceinterfaces` modules here; its `.gitmodules` entry points to this repository, and the main repository pins a specific commit.
+本仓库是 [`wochatchat/newtube`](https://github.com/wochatchat/newtube) 必需的 Git 子模块。NewTube 使用这里的 `youtubeapi` 和 `mediaserviceinterfaces` 模块进行构建；NewTube 的 `.gitmodules` 指向本仓库，并固定到一个特定提交。
 
-The NewTube-pinned revision includes an app-language fix in `youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/core/Session.kt`: InnerTube sessions use the app locale. Replacing this fork with upstream or deleting this repository without first migrating that change and updating NewTube's submodule pointer can break clean CI builds and cause playback-page server text to use the wrong language.
+NewTube 锁定的版本包含一项应用语言修复：`youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/core/Session.kt` 会在创建 InnerTube 会话时使用应用语言。如果未先迁移这项修改并更新 NewTube 的子模块配置，就将依赖切回上游或删除本仓库，可能导致全新 CI 构建失败，也可能让播放页服务端文案显示为错误语言。
 
-**Do not delete this repository while NewTube references it as a submodule.** Before removal, migrate the required change to an accessible dependency, update `.gitmodules` and the pinned submodule commit in NewTube, and verify a clean recursive clone builds successfully.
+**只要 NewTube 仍将本仓库作为子模块引用，就不要删除本仓库。** 如需移除，先将必要修改迁移到 NewTube 可访问的依赖中，更新 NewTube 的 `.gitmodules` 和子模块固定提交，再通过全新递归克隆验证构建成功。
